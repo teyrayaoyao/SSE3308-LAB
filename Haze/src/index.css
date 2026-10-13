@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Nunito:wght@300;400;600&display=swap');
+@import 'tailwindcss';
+@plugin "daisyui";
+
+/* Custom daisyUI theme: soft pink, white and sage green */
+@plugin "daisyui/theme" {
+  name: 'lily';
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+
+  --color-base-100: #fffdfc;
+  --color-base-200: #fdf3f5;
+  --color-base-300: #f7e1e7;
+  --color-base-content: #4b3f44;
+
+  --color-primary: #eaa6ba;
+  --color-primary-content: #4f2231;
+  --color-secondary: #b9d1b3;
+  --color-secondary-content: #2c4230;
+  --color-accent: #6f9274;
+  --color-accent-content: #ffffff;
+  --color-neutral: #4f6353;
+  --color-neutral-content: #fdf3f5;
+
+  --color-info: #a9cfe0;
+  --color-info-content: #1f3d4a;
+  --color-success: #a7cfa5;
+  --color-success-content: #24432a;
+  --color-warning: #f3d9a4;
+  --color-warning-content: #56421a;
+  --color-error: #e99a9a;
+  --color-error-content: #501f1f;
+
+  --radius-selector: 2rem;
+  --radius-field: 2rem;
+  --radius-box: 1.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --font-serif: 'Cormorant Garamond', ui-serif, Georgia, serif;
+  --font-sans: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 300;
+}
