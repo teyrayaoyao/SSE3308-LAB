@@ -513,6 +513,12 @@
       "verify_jwt": false,
       "import_map": "./functions/delete-task/deno.json",
       "entrypoint": "./functions/delete-task/index.ts"
+    },
+    "update-task": {
+      "enabled": true,
+      "verify_jwt": false,
+      "import_map": "./functions/update-task/deno.json",
+      "entrypoint": "./functions/update-task/index.ts"
     }
   }
 }

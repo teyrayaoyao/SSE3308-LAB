@@ -8,10 +8,9 @@ export const corsHeaders = {
 export function adminClient() {
   return createClient(
     Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
+    Deno.env.get("APP_SECRET_KEY")!
   );
 }
-
 export async function requireUser(req: Request) {
   const authHeader = req.headers.get("Authorization");
   if (!authHeader) return null;
