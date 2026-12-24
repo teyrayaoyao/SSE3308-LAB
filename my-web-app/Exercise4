@@ -1,0 +1,11 @@
+# Exercise 4: Data Flow
+
+When I click Add Student, the `addStudent()` function runs. `event.preventDefault()` stops the page from reloading. The data comes from the `name`, `email` and `course` state.
+
+`fetch()` sends the data as JSON to `/api/students` using the POST method.
+
+The Worker sees that the method is POST and reads the data with `request.json()`. If the name, email or course is missing, it returns 400 and stops.
+
+Drizzle ORM turns the insert into an SQL INSERT statement. The record is saved in the `students` table in the D1 database, and the ID is generated automatically.
+
+The Worker then returns 201. React clears the form, and `loadStudents()` sends a GET request with `fetch()` to show the updated list.
