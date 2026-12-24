@@ -17,22 +17,57 @@ export default {
     if (request.method === "POST") {
       const data = await request.json();
 
-      if (!data.name || !data.email) {
+        if (!data.name || !data.email || !data.course) {
         return Response.json(
-          { error: "Name and email are required" },
+          { error: "Name, email, and course are required" },
           { status: 400 }
         );
       }
 
       await db.insert(students).values({
         name: data.name,
-        email: data.email
+        email: data.email,
+        course: data.course
       });
 
       return Response.json({ message: "Student added" }, { status: 201 });
     }
 
-    // DELETE: Remove a student by ID
+        // PUT: Update a student by ID
+    if (request.method === "PUT") {
+      const id = Number(url.searchParams.get("id"));
+      const data = await request.json();
+
+      if (!Number.isInteger(id) || id < 1) {
+        return Response.json(
+          { error: "A valid student ID is required" },
+          { status: 400 }
+        );
+      }
+
+      if (!data.name || !data.email || !data.course) {
+        return Response.json(
+          { error: "Name, email and course are required" },
+          { status: 400 }
+        );
+      }
+
+      const updated = await db.update(students)
+        .set({
+          name: data.name,
+          email: data.email,
+          course: data.course
+        })
+        .where(eq(students.id, id))
+        .returning();
+
+      if (updated.length === 0) {
+        return Response.json({ error: "Student not found" }, { status: 404 });
+      }
+
+      return Response.json({ message: "Student updated" });
+    }
+
     if (request.method === "DELETE") {
       const id = Number(url.searchParams.get("id"));
 
